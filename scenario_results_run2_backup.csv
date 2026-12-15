@@ -1,0 +1,21 @@
+No.,Age,Players,Minutes,Focus,Equipment,Result,Seconds,Notes
+1,U7,8,45,dribbling,cones bibs balls goals,AI error,16.6,"gemini-3.5-flash-lite could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Sp"
+2,U7,6,30,shooting,cones bibs balls goals,Passed (gemini-3.5-flash-lite),28.5,"Traffic lights 5m, Shooting gallery 10m, Small-sided game 10m, Cool-down and chat 5m"
+3,U7,10,60,passing,cones balls,AI error,2.1,"gemini-3.5-flash-lite could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Sp"
+4,U8,10,45,dribbling,cones bibs balls goals,AI error,1.4,"gemini-3.5-flash-lite could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Sp"
+5,U8,12,60,shooting,cones bibs balls goals,AI error,1.1,"gemini-3.5-flash-lite could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Sp"
+6,U8,9,45,passing,balls,Passed (gemini-3.5-flash-lite),3.8,Cool-down and chat 45m
+7,U9,14,60,passing,cones bibs balls goals,AI error,1.0,"gemini-3.5-flash-lite could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Sp"
+8,U9,10,45,dribbling,cones balls,AI error,1.3,"gemini-3.5-flash-lite could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Sp"
+9,U9,16,75,shooting,cones bibs balls goals,Passed (gemini-3.5-flash-lite),1.7,"Traffic lights 10m, Shooting gallery 25m, Small-sided game 30m, Cool-down and chat 10m"
+10,U10,14,60,passing,cones bibs balls goals,Passed (gemini-3.5-flash-lite),3.4,"Pass and follow 10m, Gate passing 15m, Rondo 4v1 15m, End-zone game 15m, Cool-down and chat 5m"
+11,U10,18,90,dribbling,cones bibs balls goals,AI error,1.7,"gemini-3.5-flash-lite could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Sp"
+12,U10,12,45,shooting,balls goals,AI error,0.9,"gemini-3.5-flash-lite could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Sp"
+13,U11,14,60,shooting,cones bibs balls goals,Passed (gemini-3.5-flash-lite),7.8,"Pass and follow 10m, Shooting gallery 25m, Small-sided game 15m, Cool-down and chat 10m"
+14,U11,20,75,passing,cones bibs balls goals,Passed (gemini-3.5-flash-lite),19.6,"Pass and follow 15m, Gate passing 20m, Rondo 4v1 15m, End-zone game 20m, Cool-down and chat 5m"
+15,U11,8,30,dribbling,cones balls,Passed (gemini-3.5-flash-lite),1.9,"Pass and follow 5m, 1v1 to the end line 20m, Cool-down and chat 5m"
+16,U12,18,60,shooting,cones bibs balls goals,AI error,10.1,"gemini-3.5-flash-lite could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Sp"
+17,U12,22,90,passing,cones bibs balls goals,AI error,1.0,"gemini-3.5-flash-lite could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Sp"
+18,U12,16,60,dribbling,cones bibs balls,Passed (gemini-3.5-flash-lite),1.5,"Pass and follow 10m, 1v1 to the end line 20m, Small-sided game 20m, Cool-down and chat 10m"
+19,U12,6,45,passing,balls,Passed (gemini-3.5-flash-lite),6.7,Cool-down and chat 45m
+20,U10,30,120,passing,cones bibs balls goals,Passed (gemini-3.5-flash-lite),1.5,"Pass and follow 15m, Gate passing 30m, Rondo 4v1 30m, End-zone game 35m, Cool-down and chat 10m"

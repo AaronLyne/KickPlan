@@ -241,3 +241,67 @@ def test_ready_made_plan_says_why_it_was_used():
     plan = planner.get_plan(planner.request_plan(U8_DETAILS))
     assert "safety check" in plan["reason"]
     assert "D99 is not an approved drill." in plan["reason"]
+
+# ---- Step 4: AI failure tests (a fake Gemini, so no internet is needed) ----
+import plan_generator
+from types import SimpleNamespace
+
+
+def fake_gemini(monkeypatch, reply=None, error=None):
+    """Swaps Google's client for a fake one that gives back `reply`, or raises `error`."""
+    class FakeModels:
+        def generate_content(self, **kwargs):
+            if error:
+                raise error
+            return SimpleNamespace(text=reply)
+
+    class FakeClient:
+        def __init__(self, **kwargs):
+            self.models = FakeModels()
+
+    monkeypatch.setattr(plan_generator.genai, "Client", FakeClient)
+
+
+def test_real_ai_timeout_raises_ai_error(monkeypatch):
+    fake_gemini(monkeypatch, error=TimeoutError("504 DEADLINE_EXCEEDED"))
+    with pytest.raises(AIError):
+        GeminiPlanGenerator().make_plan(U8_DETAILS, u8_drills())
+
+
+def test_real_ai_nonsense_reply_raises_ai_error(monkeypatch):
+    fake_gemini(monkeypatch, reply="Sorry, I can't help with that.")
+    with pytest.raises(AIError):
+        GeminiPlanGenerator().make_plan(U8_DETAILS, u8_drills())
+
+
+def test_real_ai_reply_missing_activities_raises_ai_error(monkeypatch):
+    fake_gemini(monkeypatch, reply='{"plan": "warm up then play a match"}')
+    with pytest.raises(AIError):
+        GeminiPlanGenerator().make_plan(U8_DETAILS, u8_drills())
+
+
+def test_web_shows_ready_made_plan_and_why_when_ai_times_out(monkeypatch):
+    fake_gemini(monkeypatch, error=TimeoutError("504 DEADLINE_EXCEEDED"))
+    monkeypatch.setattr(web.planner, "ai", GeminiPlanGenerator())
+    client = TestClient(app)
+    response = client.post("/plans", data={"age": 8, "players": 10, "minutes": 45,
+                                           "focus": "dribbling", "equipment": ["cones", "balls"]})
+    assert "ready-made" in response.text
+
+def test_real_ai_switches_to_backup_model_when_main_is_busy(monkeypatch):
+    good_reply = ('{"activities": [{"drill_id": "D05", "name": "Dribble gates", '
+                  '"minutes": 45, "players_per_side": null}]}')
+
+    class FakeModels:
+        def generate_content(self, model, **kwargs):
+            if model == "gemini-4-hydrogen":
+                raise RuntimeError("503 UNAVAILABLE. This model is currently experiencing high demand.")
+            return SimpleNamespace(text=good_reply)
+
+    class FakeClient:
+        def __init__(self, **kwargs):
+            self.models = FakeModels()
+
+    monkeypatch.setattr(plan_generator.genai, "Client", FakeClient)
+    plan = GeminiPlanGenerator().make_plan(U8_DETAILS, u8_drills())
+    assert plan["model"] == "gemini-3.5-flash-lite"

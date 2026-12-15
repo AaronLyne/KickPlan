@@ -1,0 +1,21 @@
+No.,Age,Players,Minutes,Focus,Equipment,Result,Seconds,Notes
+1,U7,8,45,dribbling,cones bibs balls goals,AI error,2.2,"The AI could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+2,U7,6,30,shooting,cones bibs balls goals,AI error,2.3,"The AI could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+3,U7,10,60,passing,cones balls,AI error,2.1,"The AI could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+4,U8,10,45,dribbling,cones bibs balls goals,AI error,19.9,"The AI could not make a plan: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':"
+5,U8,12,60,shooting,cones bibs balls goals,AI error,20.0,"The AI could not make a plan: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':"
+6,U8,9,45,passing,balls,AI error,20.3,The AI could not make a plan: The read operation timed out
+7,U9,14,60,passing,cones bibs balls goals,AI error,9.6,"The AI could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+8,U9,10,45,dribbling,cones balls,AI error,2.2,"The AI could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+9,U9,16,75,shooting,cones bibs balls goals,AI error,2.2,"The AI could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+10,U10,14,60,passing,cones bibs balls goals,AI error,20.2,"The AI could not make a plan: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':"
+11,U10,18,90,dribbling,cones bibs balls goals,AI error,16.2,"The AI could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+12,U10,12,45,shooting,balls goals,AI error,11.4,"The AI could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+13,U11,14,60,shooting,cones bibs balls goals,AI error,20.3,The AI could not make a plan: The read operation timed out
+14,U11,20,75,passing,cones bibs balls goals,AI error,2.1,"The AI could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+15,U11,8,30,dribbling,cones balls,AI error,1.4,"The AI could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+16,U12,18,60,shooting,cones bibs balls goals,AI error,1.5,"The AI could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+17,U12,22,90,passing,cones bibs balls goals,AI error,5.3,"The AI could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+18,U12,16,60,dribbling,cones bibs balls,AI error,15.7,"The AI could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+19,U12,6,45,passing,balls,AI error,0.9,"The AI could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+20,U10,30,120,passing,cones bibs balls goals,AI error,8.3,"The AI could not make a plan: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
