@@ -1,5 +1,4 @@
 class DrillRetriever:
-    """Finds drills that match tonight's session details."""
 
     def __init__(self, library):
         self.library = library

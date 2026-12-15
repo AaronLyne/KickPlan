@@ -3,7 +3,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 
 from drill_library import DrillLibrary
 from drill_retriever import DrillRetriever
-from plan_generator import MockPlanGenerator
+from plan_generator import GeminiPlanGenerator
 from safety_check import SafetyCheck
 from fallback import FallbackPlan
 from plan_store import PlanStore
@@ -11,8 +11,8 @@ from identity import DemoIdentity
 from session_planning import SessionPlanning
 
 # Connect the components together.
-# To use the real AI in D3, only this one line needs to change:
-ai = MockPlanGenerator()
+# The real AI (D3). To go back to the pretend AI, use MockPlanGenerator() instead:
+ai = GeminiPlanGenerator()
 
 planner = SessionPlanning(DrillRetriever(DrillLibrary()), ai, SafetyCheck(),
                           FallbackPlan(), PlanStore())
@@ -82,12 +82,14 @@ def show_plan(plan_id: int):
         label = "AI-generated: check before use. Safety check passed."
     else:
         label = "We couldn't build a custom plan, so here's a ready-made one."
+        label += f"<br><small>Why: {plan.get('reason', '')}</small>"
 
     rows = ""
     for activity in plan["activities"]:
         rows += f"<li>{activity['minutes']} min: {activity['name']} (drill {activity['drill_id']})</li>"
 
     return f"<h1>Your Plan</h1><p><b>{label}</b></p><ul>{rows}</ul><a href='/'>Plan another session</a>"
+
 
 if __name__ == "__main__":
     import uvicorn

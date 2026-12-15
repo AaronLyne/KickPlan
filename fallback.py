@@ -1,4 +1,3 @@
-# A safe plan that suits every age group from U7 to U12
 READY_MADE = [
     {"drill_id": "D03", "name": "Gate passing"},
     {"drill_id": "D08", "name": "Small-sided game"},
@@ -7,8 +6,6 @@ READY_MADE = [
 
 
 class FallbackPlan:
-    """Gives a ready-made plan from the library when the AI fails.
-    Takes in: session details. Gives back: a plan (not made by AI)."""
 
     def make_plan(self, details):
         minutes_each = details["minutes"] // len(READY_MADE)

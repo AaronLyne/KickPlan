@@ -2,7 +2,6 @@ import json
 
 
 class DrillLibrary:
-    """Stores the approved drills. Loads them from drills.json."""
 
     def __init__(self, filename="drills.json"):
         with open(filename) as file:

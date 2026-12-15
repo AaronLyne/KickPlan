@@ -36,3 +36,5 @@ python -m pytest
 | Plan Store | plan_store.py |
 
 To use a different AI, change the line `ai = MockPlanGenerator()` in web.py.
+
+Code repository: https://github.com/YOUR-USERNAME/kickplan

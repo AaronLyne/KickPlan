@@ -16,13 +16,24 @@ class SessionPlanning:
 
     def request_plan(self, details):
         drills = self.retriever.find(details)
-        try:
-            plan = self.ai.make_plan(details, drills)
+        reason = ""
+
+        for attempt in range(2):   # give the AI two tries before using the ready-made plan
+            try:
+                plan = self.ai.make_plan(details, drills)
+            except AIError as error:
+                print("AI error:", error)   # simple monitoring: shows in the terminal
+                reason = "The AI service isn't available right now."
+                break   # trying again straight away won't help
+
             problems = self.safety_check.check(plan, details, drills)
-            if problems:
-                plan = self.fallback.make_plan(details)
-        except AIError:
-            plan = self.fallback.make_plan(details)
+            if not problems:
+                return self.store.save(plan)
+            print("Safety check problems:", problems)
+            reason = "The AI's plan didn't pass the safety check: " + " ".join(problems)
+
+        plan = self.fallback.make_plan(details)
+        plan["reason"] = reason
         return self.store.save(plan)
 
     def get_plan(self, plan_id):

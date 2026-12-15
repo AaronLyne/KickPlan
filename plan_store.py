@@ -1,6 +1,4 @@
 class PlanStore:
-    """Saves plans so they can be shown again.
-    Takes in: a plan to save. Gives back: its plan number, or the plan when asked."""
 
     def __init__(self):
         self.plans = {}
