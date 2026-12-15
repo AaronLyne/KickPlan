@@ -10,8 +10,9 @@ class SafetyCheck:
     def check(self, plan, details, approved_drills):
         problems = []
 
-        if not plan["activities"]:
-            problems.append("The plan has no activities.")
+        # A real session needs a few different parts, not one long drill
+        if len(plan["activities"]) < 3:
+            problems.append("The plan needs at least 3 activities.")
 
         total = sum(activity["minutes"] for activity in plan["activities"])
         if total != details["minutes"]:

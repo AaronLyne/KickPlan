@@ -90,6 +90,7 @@ class GeminiPlanGenerator(PlanGenerator):
             "Build the session ONLY from these approved drills, using their ids:\n"
             f"{drill_list}"
             "Order it: warm-up, skill drills, a game if one is listed, then cool-down.\n"
+            "Use at least 3 different drills.\n"
             f"The minutes must add up to exactly {details['minutes']}.\n"
             "For a game, give players_per_side (the number of players on each team).\n"
             f"Games must be no bigger than {MAX_PLAYERS_PER_SIDE[details['age']]}v"
