@@ -305,3 +305,21 @@ def test_real_ai_switches_to_backup_model_when_main_is_busy(monkeypatch):
     monkeypatch.setattr(plan_generator.genai, "Client", FakeClient)
     plan = GeminiPlanGenerator().make_plan(U8_DETAILS, u8_drills())
     assert plan["model"] == "gemini-3.5-flash-lite"
+
+# ---- Walkthrough finding: testers wanted passing, dribbling AND shooting in one session ----
+def test_mixed_focus_gets_drills_for_all_three_skills():
+    details = {"age": 10, "players": 14, "minutes": 60,
+               "equipment": ["cones", "bibs", "balls", "goals"],
+               "focus": "mix of passing, dribbling and shooting"}
+    drills = DrillRetriever(DrillLibrary()).find(details)
+    focuses = {drill["focus"] for drill in drills}
+    assert {"passing", "dribbling", "shooting"} <= focuses
+
+
+def test_web_makes_a_plan_with_mixed_focus():
+    web.planner.ai = MockPlanGenerator()
+    client = TestClient(app)
+    response = client.post("/plans", data={"age": 10, "players": 14, "minutes": 60,
+                                           "focus": "mix of passing, dribbling and shooting",
+                                           "equipment": ["cones", "bibs", "balls", "goals"]})
+    assert "AI-generated" in response.text

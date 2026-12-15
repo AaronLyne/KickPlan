@@ -84,6 +84,7 @@ FORM = """
     <div><label class="field">Focus</label>
       <select name="focus">
         <option>passing</option><option>dribbling</option><option>shooting</option>
+                <option value="mix of passing, dribbling and shooting">a mix of all three</option>
       </select></div>
   </div>
   <div class="row">
